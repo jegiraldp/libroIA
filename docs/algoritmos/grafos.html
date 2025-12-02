@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Recorridos de Grafos - Árbol</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        display: flex;
+        height: 100vh;
+        background: #f7f7fb;
+    }
+
+    #container {
+        display: flex;
+        width: 100%;
+    }
+
+    #graphArea {
+        flex: 2;
+        position: relative;
+        background: #ffffff;
+        border-right: 2px solid #ddd;
+    }
+
+    #infoArea {
+        flex: 1;
+        padding: 20px;
+        background: #fafafa;
+        overflow-y: auto;
+    }
+
+    h2 { color: #444; }
+
+    .panel {
+        background: #fff;
+        padding: 15px;
+        margin-bottom: 20px;
+        border-radius: 10px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .label {
+        font-weight: bold;
+        color: #666;
+    }
+
+    #graphCanvas {
+        width: 100%;
+        height: 100%;
+        cursor: pointer;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        background: #8ecae6;
+        color: #fff;
+        cursor: pointer;
+        font-size: 14px;
+        margin-right: 10px;
+    }
+
+    .btn:hover {
+        background: #6db6d6;
+    }
+
+    select {
+        padding: 7px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+    }
+</style>
+</head>
+<body>
+
+<!-- Selector del nodo inicial -->
+<div style="margin:10px 0;">
+    <label for="start-node">Nodo inicial:</label>
+    <select id="start-node">
+        <option value="0">Nodo 0</option>
+        <option value="1">Nodo 1</option>
+        <option value="2">Nodo 2</option>
+        <option value="3">Nodo 3</option>
+        <option value="4">Nodo 4</option>
+        <option value="5">Nodo 5</option>
+        <option value="6">Nodo 6</option>
+        <option value="7">Nodo 7</option>
+        <option value="8">Nodo 8</option>
+        <option value="9">Nodo 9</option>
+    </select>
+</div>
+
+<div id="container">
+    <div id="graphArea">
+        <canvas id="graphCanvas"></canvas>
+    </div>
+
+    <div id="infoArea">
+        <h2>Recorrido de Grafos</h2>
+
+        <div class="panel">
+            <label class="label">Algoritmo:</label><br>
+            <select id="algorithm">
+                <option value="bfs">Primero en Amplitud (BFS)</option>
+                <option value="dfs">Primero en Profundidad (DFS)</option>
+            </select>
+        </div>
+
+        <div class="panel">
+            <button class="btn" onclick="startTraversal()">Iniciar</button>
+            <button class="btn" onclick="nextStep()">Paso a Paso</button>
+        </div>
+
+        <div class="panel"><span class="label">Lista por visitar:</span>
+            <div id="toVisit"></div>
+        </div>
+
+        <div class="panel"><span class="label">Visitados:</span>
+            <div id="visited"></div>
+        </div>
+
+        <div class="panel"><span class="label">Recorrido:</span>
+            <div id="path"></div>
+        </div>
+
+        <div class="panel"><span class="label">Costo total:</span>
+            <div id="cost"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+const canvas = document.getElementById("graphCanvas");
+const ctx = canvas.getContext("2d");
+canvas.width = graphArea.clientWidth;
+canvas.height = graphArea.clientHeight;
+
+let nodes = [], edges = [], adjacency = {};
+let toVisit = [], visited = [], path = [];
+let cost = 0;
+let startNode = 0;
+
+// Generar árbol (10 nodos)
+function generateTree() {
+    nodes = [];
+    edges = [];
+    adjacency = {};
+    
+    const levels = [
+        [0],            // nivel 0
+        [1,2],          // nivel 1
+        [3,4,5,6],      // nivel 2
+        [7,8,9]         // nivel 3
+    ];
+
+    const levelY = [80, 200, 330, 450];
+
+    let index = 0;
+    levels.forEach((level, i) => {
+        const spacing = canvas.width / (level.length + 1);
+        level.forEach((n, j) => {
+            nodes[n] = {
+                id: n,
+                x: spacing * (j + 1),
+                y: levelY[i]
+            };
+            adjacency[n] = [];
+        });
+    });
+
+    // Construir conexiones tipo árbol binario
+    for (let i = 1; i < 10; i++) {
+        let parent = Math.floor((i - 1) / 2);
+        let w = random(1, 10);
+
+        edges.push({ from: parent, to: i, weight: w });
+        adjacency[parent].push({ node: i, weight: w });
+    }
+}
+
+function random(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function drawGraph() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Dibujar aristas
+    edges.forEach(e => {
+        ctx.beginPath();
+        ctx.moveTo(nodes[e.from].x, nodes[e.from].y);
+        ctx.lineTo(nodes[e.to].x, nodes[e.to].y);
+        ctx.strokeStyle = "#ccc";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        let mx = (nodes[e.from].x + nodes[e.to].x) / 2;
+        let my = (nodes[e.from].y + nodes[e.to].y) / 2;
+        ctx.fillStyle = "#555";
+        ctx.fillText(e.weight, mx, my);
+    });
+
+    // Nodos
+    nodes.forEach(n => {
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, 18, 0, Math.PI * 2);
+        ctx.fillStyle = visited.includes(n.id) ? "#ffb3c6" : "#bde0fe";
+        ctx.fill();
+        ctx.strokeStyle = "#555";
+        ctx.stroke();
+
+        ctx.fillStyle = "#333";
+        ctx.fillText(n.id, n.x - 4, n.y + 4);
+    });
+}
+
+function updateUI() {
+    document.getElementById("toVisit").innerText = JSON.stringify(toVisit);
+    document.getElementById("visited").innerText = JSON.stringify(visited);
+    document.getElementById("path").innerText = JSON.stringify(path);
+    document.getElementById("cost").innerText = cost;
+    drawGraph();
+}
+
+function startTraversal() {
+    startNode = parseInt(document.getElementById("start-node").value);
+    generateTree();
+    visited = [];
+    path = [];
+    cost = 0;
+    toVisit = [startNode];
+    updateUI();
+}
+
+function nextStep() {
+    if (toVisit.length === 0) return;
+
+    const alg = document.getElementById("algorithm").value;
+    let current = alg === "bfs" ? toVisit.shift() : toVisit.pop();
+
+    if (!visited.includes(current)) {
+        visited.push(current);
+        path.push(current);
+
+        adjacency[current].forEach(n => {
+            if (!visited.includes(n.node)) {
+                toVisit.push(n.node);
+                cost += n.weight;
+            }
+        });
+    }
+
+    updateUI();
+}
+
+startTraversal();
+</script>
+
+</body>
+</html>
