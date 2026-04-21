@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Clasificador de Orquídeas - Iris</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      margin: 0;
+      background: #f4f7fb;
+      color: #333;
+    }
+
+    .container {
+      display: flex;
+      height: 100vh;
+    }
+
+    .left, .right {
+      padding: 30px;
+      overflow-y: auto;
+    }
+
+    .left {
+      width: 40%;
+      background: #ffffff;
+      box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+    }
+
+    .right {
+      width: 60%;
+      background: #f9fbfd;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 20px;
+      color: #2c3e50;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: 500;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background: #3498db;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #2980b9;
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 10px;
+      background: #ecf0f1;
+      font-size: 16px;
+    }
+
+    code {
+      background: #eef3f8;
+      padding: 4px 6px;
+      border-radius: 5px;
+    }
+
+    .formula {
+      background: #ffffff;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 15px;
+      border-left: 4px solid #3498db;
+      font-family: monospace;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  
+  <!-- Panel izquierdo -->
+  <div class="left">
+    <h1>🌸 Clasificador de Orquídeas (Iris)</h1>
+
+    <label>Largo del sépalo</label>
+    <input type="number" id="x1" step="any">
+
+    <label>Ancho del sépalo</label>
+    <input type="number" id="x2" step="any">
+
+    <label>Largo del pétalo</label>
+    <input type="number" id="x3" step="any">
+
+    <label>Ancho del pétalo</label>
+    <input type="number" id="x4" step="any">
+
+    <button onclick="clasificar()">Clasificar</button>
+
+    <div class="result" id="resultado"></div>
+  </div>
+
+  <!-- Panel derecho -->
+  <div class="right">
+    <h1>📘 Explicación del modelo</h1>
+
+    <p>
+      Este clasificador usa un modelo lineal multiclase. Para cada clase se calcula una función:
+    </p>
+
+    <div class="formula">
+      h(x) = w₁·x₁ + w₂·x₂ + w₃·x₃ + w₄·x₄ + b
+    </div>
+
+    <p>
+      Donde:
+    </p>
+    <ul>
+      <li>x₁: Largo del sépalo</li>
+      <li>x₂: Ancho del sépalo</li>
+      <li>x₃: Largo del pétalo</li>
+      <li>x₄: Ancho del pétalo</li>
+      <li>w: coeficientes</li>
+      <li>b: intercepto</li>
+    </ul>
+
+    <h3>Funciones para cada clase:</h3>
+
+    <div class="formula">
+      Clase 0 (Setosa):<br>
+      h₀ = -0.395x₁ + 0.833x₂ - 2.289x₃ - 0.978x₄ + 8.985
+    </div>
+
+    <div class="formula">
+      Clase 1 (Versicolor):<br>
+      h₁ = 0.543x₁ - 0.290x₂ - 0.232x₃ - 0.658x₄ + 1.548
+    </div>
+
+    <div class="formula">
+      Clase 2 (Virginica):<br>
+      h₂ = -0.148x₁ - 0.543x₂ + 2.521x₃ + 1.636x₄ - 10.532
+    </div>
+
+    <h3>Selección de la clase</h3>
+
+    <p>
+      Se calcula cada hipótesis (h₀, h₁, h₂) y se selecciona la clase con el valor más alto:
+    </p>
+
+    <div class="formula">
+      clase = argmax(h₀, h₁, h₂)
+    </div>
+
+    <p>
+      Esto significa que el modelo elige la clase cuya función lineal produce el mayor valor.
+    </p>
+
+  </div>
+
+</div>
+
+<script>
+function clasificar() {
+  const x1 = parseFloat(document.getElementById("x1").value);
+  const x2 = parseFloat(document.getElementById("x2").value);
+  const x3 = parseFloat(document.getElementById("x3").value);
+  const x4 = parseFloat(document.getElementById("x4").value);
+
+  if ([x1, x2, x3, x4].some(isNaN)) {
+    document.getElementById("resultado").innerHTML = "⚠️ Ingresa todos los valores.";
+    return;
+  }
+
+  // Clase 0
+  const h0 = -0.39547369*x1 + 0.83378685*x2 - 2.28885885*x3 - 0.97846082*x4 + 8.98455618;
+
+  // Clase 1
+  const h1 = 0.54311811*x1 - 0.2903275*x2 - 0.23227441*x3 - 0.65784164*x4 + 1.54783906;
+
+  // Clase 2
+  const h2 = -0.14764442*x1 - 0.54345935*x2 + 2.52113326*x3 + 1.63630246*x4 - 10.53239524;
+
+  const valores = [h0, h1, h2];
+  const clase = valores.indexOf(Math.max(...valores));
+
+  const nombres = ["Setosa", "Versicolor", "Virginica"];
+
+  document.getElementById("resultado").innerHTML = `
+    <b>Resultado:</b> ${nombres[clase]}<br><br>
+    h₀ = ${h0.toFixed(3)}<br>
+    h₁ = ${h1.toFixed(3)}<br>
+    h₂ = ${h2.toFixed(3)}
+  `;
+}
+</script>
+
+</body>
+</html>
