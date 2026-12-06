@@ -1,0 +1,2134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notas de Estudio: Google AI Professional Certificate</title>
+  <!-- Fuente Inter desde Google Fonts con respaldo de sistema -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       VARIABLES DE DISEÑO Y PALETA DE COLORES PRIMARIOS (TEMA CLARO)
+       ========================================================================== */
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --border-light: #E2E8F0;
+      --border-medium: #CBD5E1;
+
+      /* Colores Primarios inspirados en Google */
+      --blue-primary: #1A73E8;
+      --blue-hover: #1557B0;
+      --blue-soft: #E8F0FE;
+      --blue-border: #D2E3FC;
+
+      --red-primary: #EA4335;
+      --red-hover: #C5221F;
+      --red-soft: #FCE8E6;
+      --red-border: #FAD2CF;
+
+      --yellow-primary: #F9AB00;
+      --yellow-dark: #B06000;
+      --yellow-soft: #FEF7E0;
+      --yellow-border: #FEEFC3;
+
+      --green-primary: #34A853;
+      --green-hover: #1E8E3E;
+      --green-soft: #E6F4EA;
+      --green-border: #CEEAD6;
+
+      /* Sombras y radios */
+      --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.07), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.04);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 9999px;
+      --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ==========================================================================
+       RESET Y ESTILOS BASE
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+    }
+
+    /* Barra superior decorativa de 4 colores primarios */
+    .primary-color-bar {
+      height: 5px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 100;
+    }
+    .primary-color-bar span:nth-child(1) { background: var(--blue-primary); }
+    .primary-color-bar span:nth-child(2) { background: var(--red-primary); }
+    .primary-color-bar span:nth-child(3) { background: var(--yellow-primary); }
+    .primary-color-bar span:nth-child(4) { background: var(--green-primary); }
+
+    /* ==========================================================================
+       ENCABEZADO PRINCIPAL Y RASTREADOR DE PROGRESO
+       ========================================================================== */
+    .app-header {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-light);
+      padding: 1.5rem 1.5rem 1.25rem;
+      margin-top: 5px;
+      position: sticky;
+      top: 5px;
+      z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-container {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: var(--blue-soft);
+      border: 1.5px solid var(--blue-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--blue-primary);
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .brand-title p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 0.15rem;
+    }
+
+    /* Controles superiores: Buscador + Botón Quiz */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      flex: 1;
+      justify-content: flex-end;
+      min-width: 280px;
+    }
+
+    .search-wrapper {
+      position: relative;
+      flex: 1;
+      max-width: 360px;
+      min-width: 210px;
+    }
+
+    .search-wrapper svg {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.6rem 2.25rem 0.6rem 2.45rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-page);
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      transition: var(--transition);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--blue-primary);
+      background: var(--bg-surface);
+      box-shadow: 0 0 0 3px var(--blue-soft);
+    }
+
+    .clear-search {
+      position: absolute;
+      right: 0.65rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: none;
+      padding: 0.2rem;
+      border-radius: 50%;
+    }
+
+    .clear-search:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-quiz-open {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.6rem 1.15rem;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: var(--blue-primary);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+      white-space: nowrap;
+    }
+
+    .btn-quiz-open:hover {
+      background: var(--blue-hover);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Barra de progreso de estudio */
+    .progress-bar-container {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--bg-page);
+      padding: 0.6rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+    }
+
+    .progress-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: var(--border-light);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue-primary), var(--green-primary));
+      border-radius: var(--radius-pill);
+      transition: width 0.4s ease;
+    }
+
+    .progress-stats {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--green-hover);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       LAYOUT PRINCIPAL (SIDEBAR + CONTENIDO)
+       ========================================================================== */
+    .main-layout {
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.75rem 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    /* Navegación lateral (Desktop) */
+    .sidebar {
+      position: sticky;
+      top: 155px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sidebar-section-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      padding: 0.4rem 0.65rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .nav-item-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .nav-item-btn:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .nav-item-btn.active {
+      background: var(--blue-soft);
+      color: var(--blue-primary);
+      font-weight: 600;
+      border-color: var(--blue-border);
+    }
+
+    .nav-item-left {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      overflow: hidden;
+    }
+
+    .nav-item-left span:last-child {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .nav-check {
+      color: var(--green-primary);
+      display: none;
+      flex-shrink: 0;
+    }
+
+    .nav-item-btn.completed .nav-check {
+      display: inline-flex;
+    }
+
+    .sidebar-divider {
+      height: 1px;
+      background: var(--border-light);
+      margin: 0.75rem 0;
+    }
+
+    .nav-tcrei-btn {
+      background: var(--yellow-soft);
+      color: var(--yellow-dark);
+      border: 1px solid var(--yellow-border);
+      font-weight: 600;
+    }
+
+    .nav-tcrei-btn:hover {
+      background: #FDE68A;
+      color: #92400E;
+    }
+
+    /* ==========================================================================
+       CONTENIDO PRINCIPAL Y TARJETAS DE CURSOS
+       ========================================================================== */
+    .content-area {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+      min-width: 0;
+    }
+
+    /* Filtros rápidos por color/categoría */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .filter-pill {
+      padding: 0.45rem 0.95rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-pill:hover {
+      border-color: var(--border-medium);
+      color: var(--text-primary);
+    }
+
+    .filter-pill.active {
+      background: var(--text-primary);
+      color: #FFFFFF;
+      border-color: var(--text-primary);
+    }
+
+    /* Tarjeta de Curso */
+    .course-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: var(--transition);
+      scroll-margin-top: 155px;
+    }
+
+    .course-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-medium);
+    }
+
+    .course-card.completed-card {
+      border-color: var(--green-border);
+    }
+
+    /* Acento superior por color primario rotativo */
+    .course-card[data-accent="blue"] { border-top: 4px solid var(--blue-primary); }
+    .course-card[data-accent="red"] { border-top: 4px solid var(--red-primary); }
+    .course-card[data-accent="yellow"] { border-top: 4px solid var(--yellow-primary); }
+    .course-card[data-accent="green"] { border-top: 4px solid var(--green-primary); }
+
+    .course-header {
+      padding: 1.35rem 1.5rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .course-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .course-number-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--radius-pill);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-blue { background: var(--blue-soft); color: var(--blue-primary); }
+    .badge-red { background: var(--red-soft); color: var(--red-hover); }
+    .badge-yellow { background: var(--yellow-soft); color: var(--yellow-dark); }
+    .badge-green { background: var(--green-soft); color: var(--green-hover); }
+
+    .course-en-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .course-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+
+    /* Botón de marcar completado */
+    .btn-complete-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-page);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-complete-toggle:hover {
+      border-color: var(--green-primary);
+      color: var(--green-hover);
+      background: var(--green-soft);
+    }
+
+    .btn-complete-toggle.is-done {
+      background: var(--green-primary);
+      border-color: var(--green-primary);
+      color: #FFFFFF;
+    }
+
+    /* Pestañas internas dentro de cada curso (Notas vs Ejercicio Práctico) */
+    .course-tabs {
+      display: flex;
+      background: var(--bg-page);
+      border-bottom: 1px solid var(--border-light);
+      padding: 0 1.5rem;
+      gap: 1.5rem;
+    }
+
+    .course-tab-btn {
+      padding: 0.75rem 0.25rem;
+      border: none;
+      background: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: var(--transition);
+    }
+
+    .course-tab-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .course-tab-btn.active {
+      color: var(--blue-primary);
+    }
+
+    .course-tab-btn.active::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      background: var(--blue-primary);
+      border-radius: 2px 2px 0 0;
+    }
+
+    .course-body {
+      padding: 1.5rem;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Idea General */
+    .idea-box {
+      background: var(--bg-page);
+      border-left: 3.5px solid var(--blue-primary);
+      padding: 1rem 1.15rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-bottom: 1.35rem;
+    }
+
+    .idea-box-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--blue-primary);
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+
+    .idea-box p {
+      font-size: 0.94rem;
+      color: var(--text-primary);
+    }
+
+    /* Lista de Prompts recomendados */
+    .prompts-section-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .prompts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1rem;
+    }
+
+    .prompt-item-card {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .prompt-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .prompt-type-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .prompt-type-desc {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 0.25rem;
+    }
+
+    .prompt-quote-box {
+      background: var(--bg-page);
+      border: 1px dashed var(--border-medium);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.85rem;
+      font-size: 0.85rem;
+      color: var(--text-primary);
+      font-style: italic;
+      position: relative;
+    }
+
+    .btn-copy {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      align-self: flex-end;
+    }
+
+    .btn-copy:hover {
+      background: var(--blue-soft);
+      color: var(--blue-primary);
+      border-color: var(--blue-border);
+    }
+
+    .btn-copy.copied {
+      background: var(--green-soft);
+      color: var(--green-hover);
+      border-color: var(--green-border);
+    }
+
+    /* Panel de Ejercicio Práctico */
+    .exercise-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .exercise-block {
+      padding: 1rem 1.15rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+    }
+
+    .exercise-scenario {
+      background: var(--yellow-soft);
+      border-color: var(--yellow-border);
+    }
+
+    .exercise-prompt {
+      background: var(--blue-soft);
+      border-color: var(--blue-border);
+    }
+
+    .exercise-solution {
+      background: var(--green-soft);
+      border-color: var(--green-border);
+    }
+
+    .exercise-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .exercise-scenario .exercise-label { color: var(--yellow-dark); }
+    .exercise-prompt .exercise-label { color: var(--blue-primary); }
+    .exercise-solution .exercise-label { color: var(--green-hover); }
+
+    .exercise-text {
+      font-size: 0.9rem;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       SECCIÓN INTERACTIVA MARCO TCREI + GENERADOR DE PROMPTS
+       ========================================================================== */
+    .tcrei-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-top: 4px solid var(--yellow-primary);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-md);
+      scroll-margin-top: 155px;
+    }
+
+    .tcrei-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .tcrei-pills-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .tcrei-letter-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .builder-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .builder-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      background: var(--bg-page);
+      padding: 1.25rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+    }
+
+    .form-group-header {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .field-wrap label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 0.25rem;
+    }
+
+    .field-input, .field-textarea, .field-select {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-medium);
+      background: var(--bg-surface);
+      font-size: 0.85rem;
+      color: var(--text-primary);
+      transition: var(--transition);
+    }
+
+    .field-input:focus, .field-textarea:focus, .field-select:focus {
+      outline: none;
+      border-color: var(--blue-primary);
+      box-shadow: 0 0 0 3px var(--blue-soft);
+    }
+
+    .field-textarea {
+      resize: vertical;
+      min-height: 68px;
+    }
+
+    /* Vista previa en vivo del Prompt TCREI */
+    .builder-preview {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--blue-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .preview-top-bar {
+      background: var(--blue-soft);
+      padding: 0.75rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--blue-border);
+    }
+
+    .preview-top-bar span {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--blue-primary);
+    }
+
+    .preview-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .btn-reset-builder {
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--blue-border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-reset-builder:hover {
+      background: var(--red-soft);
+      color: var(--red-hover);
+      border-color: var(--red-border);
+    }
+
+    .preview-output {
+      padding: 1.15rem;
+      font-size: 0.86rem;
+      line-height: 1.65;
+      color: var(--text-primary);
+      white-space: pre-wrap;
+      flex: 1;
+      background: #FAFBFD;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* Tarjetas de Evaluación e Iteración (E - I) */
+    .ei-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .ei-card {
+      background: var(--bg-page);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+    }
+
+    .ei-card h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .checklist-ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .checklist-ul li {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .checklist-ul li strong {
+      color: var(--text-primary);
+    }
+
+    .iteration-templates {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .iter-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .iter-item-text {
+      font-size: 0.82rem;
+    }
+
+    .iter-item-text strong {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--red-hover);
+      margin-bottom: 0.15rem;
+    }
+
+    /* ==========================================================================
+       MODAL DE CUESTIONARIO DE AUTOEVALUACIÓN (8 PREGUNTAS)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .quiz-modal {
+      background: var(--bg-surface);
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-top: 5px solid var(--blue-primary);
+    }
+
+    .quiz-header {
+      padding: 1.15rem 1.5rem;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .quiz-header h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .btn-close-modal {
+      background: var(--bg-subtle);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-close-modal:hover {
+      background: var(--red-soft);
+      color: var(--red-hover);
+    }
+
+    .quiz-body {
+      padding: 1.5rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .quiz-progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .quiz-question-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 1.15rem;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .quiz-option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-page);
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+    }
+
+    .quiz-option-btn:hover:not(:disabled) {
+      border-color: var(--blue-primary);
+      background: var(--blue-soft);
+    }
+
+    .quiz-option-btn.correct {
+      background: var(--green-soft);
+      border-color: var(--green-primary);
+      color: var(--green-hover);
+      font-weight: 600;
+    }
+
+    .quiz-option-btn.wrong {
+      background: var(--red-soft);
+      border-color: var(--red-primary);
+      color: var(--red-hover);
+    }
+
+    .quiz-feedback {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      display: none;
+    }
+
+    .quiz-feedback.show {
+      display: block;
+    }
+
+    .quiz-footer {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-page);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Toast de notificación de copiado */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--text-primary);
+      color: #FFFFFF;
+      padding: 0.7rem 1.15rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 300;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Estado vacío de búsqueda */
+    .empty-search-state {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-medium);
+      border-radius: var(--radius-lg);
+      display: none;
+    }
+
+    .empty-search-state h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .empty-search-state p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* ==========================================================================
+       RESPONSIVIDAD (MÓVIL Y TABLET)
+       ========================================================================== */
+    @media (max-width: 980px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+        padding-top: 1.25rem;
+      }
+
+      .sidebar {
+        position: static;
+        padding: 0.75rem;
+      }
+
+      .nav-list {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 0.35rem;
+      }
+
+      .nav-item-btn {
+        width: auto;
+        white-space: nowrap;
+        border: 1px solid var(--border-light);
+        background: var(--bg-page);
+      }
+
+      .builder-layout, .ei-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .app-header {
+        padding: 1rem;
+      }
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+      .course-header {
+        padding: 1.1rem;
+      }
+      .course-body {
+        padding: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra superior de 4 colores primarios -->
+  <div class="primary-color-bar" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <!-- Encabezado principal fijo -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="header-top">
+        <div class="brand-block">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+              <path d="M2 17l10 5 10-5"/>
+              <path d="M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <div class="brand-title">
+            <h1>Notas de Estudio: Google AI Professional Certificate</h1>
+           
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div class="search-wrapper">
+          
+            
+          </div>
+
+
+        </div>
+      </div>
+
+      <!-- Rastreador de progreso persistente -->
+     
+    </div>
+  </header>
+
+  <!-- Estructura principal -->
+  <div class="main-layout">
+    <!-- Barra lateral de navegación -->
+    <aside class="sidebar" aria-label="Índice de cursos">
+      <div class="sidebar-section-title">Cursos del Certificado</div>
+      <ul class="nav-list" id="sidebarNavList">
+        <!-- Se genera dinámicamente desde JS -->
+      </ul>
+      <div class="sidebar-divider"></div>
+     
+    </aside>
+
+    <!-- Área de contenido -->
+    <main class="content-area">
+      <!-- Filtros rápidos -->
+
+
+      <!-- Contenedor de tarjetas de cursos -->
+      <div id="coursesContainer" class="content-area"></div>
+
+      <!-- Estado vacío si la búsqueda no arroja resultados -->
+      <div id="emptySearchState" class="empty-search-state">
+        <h3>No se encontraron coincidencias</h3>
+        <p>Intenta con otros términos como "alucinaciones", "tablas", "Sheets", "System Prompt" o limpia el filtro.</p>
+      </div>
+
+      <!-- ======================================================================
+           SECCIÓN DEDICADA AL MARCO TCREI (CONSTRUCTOR INTERACTIVO + CHEQUEO)
+           ====================================================================== -->
+      
+  <script>
+    /* ==========================================================================
+       DATOS ESTRUCTURADOS DE LOS 8 CURSOS, EJERCICIOS Y PREGUNTAS DE REPASO
+       ========================================================================== */
+    const COURSES_DATA = [
+      {
+        id: 1,
+        accent: "blue",
+        badgeClass: "badge-blue",
+        colorHex: "#1A73E8",
+        shortTitle: "1. Fundamentos de la IA",
+        title: "Fundamentos de la IA",
+        enTitle: "AI Fundamentals",
+        ideaGeneral: "Comprender cómo funcionan los modelos de lenguaje grandes (LLM), sus capacidades, limitaciones (como las alucinaciones) y el marco básico de interacción mediante prompting iterativo. El objetivo es desarrollar criterio para saber cuándo delegar una tarea a la IA y cómo validar sus resultados.",
+        prompts: [
+          {
+            type: "Prompts de definición y analogía",
+            desc: "Ideales para desglosar conceptos técnicos complejos en términos sencillos.",
+            example: "Explícame qué es la ventana de contexto de un LLM usando una analogía cotidiana y dime cómo afecta mis consultas largas."
+          },
+          {
+            type: "Prompts de evaluación crítica",
+            desc: "Útiles para pedirle a la IA que señale sus propias limitaciones o sesgos sobre un tema.",
+            example: "Analiza este resumen y enumera qué suposiciones o posibles sesgos podrían estar presentes en la respuesta."
+          }
+        ],
+        exercise: {
+          scenario: "Necesitas explicar a un cliente no técnico por qué una herramienta de IA inventó una cita legal en un borrador y cómo evitarlo en el futuro.",
+          prompt: "Actúa como un consultor de tecnología. Explícame en 2 párrafos cortos qué es una 'alucinación' en un modelo de lenguaje grande, usando la analogía de un estudiante que intenta responder un examen sin haber leído todo el libro. Al final, dame 3 reglas rápidas de verificación humana.",
+          solution: "Un texto accesible libre de jerga técnica que ilustra cómo la IA predice palabras plausibles en lugar de consultar una base de datos de hechos, acompañado de 3 pasos concretos: contrastar fuentes primarias, revisar cifras/fechas y pedir citas verificables."
+        }
+      },
+      {
+        id: 2,
+        accent: "red",
+        badgeClass: "badge-red",
+        colorHex: "#EA4335",
+        shortTitle: "2. Lluvia de ideas y planificación",
+        title: "IA para la lluvia de ideas y planificación",
+        enTitle: "AI for Brainstorming & Planning",
+        ideaGeneral: "Utilizar la IA como un socio creativo para superar el bloqueo de la página en blanco, explorar múltiples ángulos de un problema y estructurar hojas de ruta, cronogramas o planes de proyecto desde cero.",
+        prompts: [
+          {
+            type: "Prompts de ideación divergente (Brainstorming)",
+            desc: "Solicitar variedad de opciones con distintos niveles de riesgo o enfoque.",
+            example: "Dame 10 ideas para lanzar una campaña de marketing interno sobre ciberseguridad: 5 tradicionales y 5 poco convencionales."
+          },
+          {
+            type: "Prompts de desglose estructural (Work Breakdown)",
+            desc: "Convertir un objetivo amplio en fases accionables con tiempos y entregables.",
+            example: "Actúa como gerente de proyectos. Crea un plan de 4 semanas para organizar un evento corporativo para 100 personas, dividido por hitos semanales."
+          }
+        ],
+        exercise: {
+          scenario: "Tu equipo debe lanzar un programa interno de mentorías en 6 semanas con presupuesto cero y necesitas estructurar el plan desde el inicio.",
+          prompt: "Eres un gerente de proyectos ágil. Necesito lanzar un programa piloto de mentorías internas para 40 empleados en 6 semanas sin presupuesto adicional. Primero, dame 5 dinámicas creativas para emparejar mentores y aprendices. Luego, crea una tabla con un cronograma semanal (Semana 1 a 6) que incluya objetivo principal, entregable y responsable.",
+          solution: "Cinco propuestas variadas (desde speed-networking virtual hasta emparejamiento por retos) seguidas de una tabla estructurada semana a semana que cubre convocatoria, emparejamiento, lanzamiento, seguimiento intermedio y cierre."
+        }
+      },
+      {
+        id: 3,
+        accent: "yellow",
+        badgeClass: "badge-yellow",
+        colorHex: "#F9AB00",
+        shortTitle: "3. Investigación e información",
+        title: "IA para la investigación e información",
+        enTitle: "AI for Research & Insights",
+        ideaGeneral: "Acelerar la recopilación, síntesis y análisis de grandes volúmenes de información. Se enfoca en extraer patrones, comparar fuentes y transformar datos dispersos en conclusiones claras, manteniendo siempre la verificación humana de los hechos.",
+        prompts: [
+          {
+            type: "Prompts de síntesis comparativa",
+            desc: "Cruzar información para detectar similitudes, diferencias o brechas.",
+            example: "Compara estas tres propuestas de proveedores en una tabla según costo, tiempo de entrega y soporte técnico, y destaca los riesgos de cada una."
+          },
+          {
+            type: "Prompts de extracción de hallazgos (Insights)",
+            desc: "Identificar tendencias clave dentro de un texto largo o conjunto de notas.",
+            example: "Lee estas 20 reseñas de clientes y agrupa las quejas más frecuentes en 3 categorías principales con ejemplos textuales."
+          }
+        ],
+        exercise: {
+          scenario: "Tienes notas dispersas de 15 entrevistas con usuarios sobre una nueva función de una app y debes presentar los hallazgos clave al equipo de producto.",
+          prompt: "Analiza las siguientes notas de entrevistas de usuarios [pegar notas]. Agrupa los comentarios en 3 temas principales de dolor (pain points). Para cada tema, indica: 1) frecuencia aproximada de mención, 2) una cita textual representativa y 3) una oportunidad de mejora accionable. Si algún dato es ambiguo, señálalo explícitamente.",
+          solution: "Un informe sintetizado por categorías (por ejemplo: Curva de aprendizaje inicial, Falta de notificaciones claras y Lentitud en carga), respaldado con evidencia textual de las notas y sin extrapolar conclusiones no sustentadas por los datos."
+        }
+      },
+      {
+        id: 4,
+        accent: "green",
+        badgeClass: "badge-green",
+        colorHex: "#34A853",
+        shortTitle: "4. Escritura y comunicación",
+        title: "IA para la escritura y comunicación",
+        enTitle: "AI for Writing & Communicating",
+        ideaGeneral: "Adaptar el tono, estilo, formato y extensión de mensajes profesionales (correos, informes, presentaciones, publicaciones) según la audiencia objetivo, mejorando la claridad y la persuasión sin perder la voz propia.",
+        prompts: [
+          {
+            type: "Prompts de adaptación de audiencia y tono",
+            desc: "Reescribir un mismo mensaje para distintos interlocutores.",
+            example: "Reescribe este informe técnico en dos versiones: un correo ejecutivo de 3 párrafos para la directiva y una guía paso a paso para el equipo de soporte."
+          },
+          {
+            type: "Prompts de edición y refinamiento",
+            desc: "Mejorar la concisión o el impacto de un borrador existente.",
+            example: "Revisa este correo de seguimiento comercial; hazlo más directo, elimina redundancias y termina con un llamado a la acción claro."
+          }
+        ],
+        exercise: {
+          scenario: "Hubo un retraso de 48 horas en la entrega de un proyecto debido a un fallo de un proveedor externo y debes comunicarlo tanto al equipo interno como al cliente.",
+          prompt: "Redacta dos versiones de un correo informando un retraso de 48 horas en la entrega del módulo de pagos por una caída en la API del proveedor. Versión A: para el cliente externo (tono empático, profesional, enfocado en la solución y nueva fecha exacta: jueves a las 10:00 a.m.). Versión B: para el canal interno de Slack del equipo (tono directo, técnico y con los 3 pasos de contingencia).",
+          solution: "Dos mensajes claramente diferenciados en registro y extensión: uno formal y tranquilizador orientado a gestionar expectativas del cliente, y otro breve y operativo orientado a coordinar acciones inmediatas del equipo."
+        }
+      },
+      {
+        id: 5,
+        accent: "blue",
+        badgeClass: "badge-blue",
+        colorHex: "#1A73E8",
+        shortTitle: "5. Creación de contenido",
+        title: "IA para la creación de contenido",
+        enTitle: "AI for Content Creation",
+        ideaGeneral: "Aprovechar herramientas generativas multimodales (texto, imagen, audio y guiones) para producir materiales visuales y narrativos coherentes, manteniendo la identidad de marca y cuidando los derechos de autor y la ética visual.",
+        prompts: [
+          {
+            type: "Prompts descriptivos visuales (Text-to-Image)",
+            desc: "Especificar sujeto, estilo, iluminación, composición y paleta de colores.",
+            example: "Genera una ilustración minimalista en estilo flat design de un equipo colaborando en una oficina moderna, usando tonos azul marino y naranja suave, luz natural."
+          },
+          {
+            type: "Prompts de guionización y estructura narrativa",
+            desc: "Crear esquemas para videos, podcasts o carruseles educativos.",
+            example: "Escribe un guion de 60 segundos para un video vertical explicando 3 atajos de productividad, incluyendo indicaciones visuales en cada escena."
+          }
+        ],
+        exercise: {
+          scenario: "Vas a publicar un carrusel educativo en LinkedIn de 5 diapositivas sobre ciberseguridad en el trabajo remoto y necesitas tanto el texto como las indicaciones visuales.",
+          prompt: "Crea el guion para un carrusel de LinkedIn de 5 diapositivas titulado '5 errores silenciosos de seguridad al trabajar desde cafeterías'. Para cada diapositiva entrega: un titular de máximo 8 palabras, un texto de apoyo de máximo 30 palabras y un prompt detallado para generar una ilustración minimalista en estilo flat design con paleta azul marino, blanco y acentos en coral.",
+          solution: "Cinco bloques listos para diseño gráfico con textos concisos de alto impacto (gancho en la diapositiva 1, consejos accionables en 2-4, llamado a la acción en la 5) y descripciones visuales coherentes en estilo y color."
+        }
+      },
+      {
+        id: 6,
+        accent: "red",
+        badgeClass: "badge-red",
+        colorHex: "#EA4335",
+        shortTitle: "6. Análisis de datos",
+        title: "IA para el análisis de datos",
+        enTitle: "AI for Data Analysis",
+        ideaGeneral: "Usar la IA para limpiar conjuntos de datos, generar fórmulas complejas en hojas de cálculo, interpretar métricas, detectar anomalías y traducir números en historias comprensibles para la toma de decisiones.",
+        prompts: [
+          {
+            type: "Prompts de generación de fórmulas y limpieza",
+            desc: "Pedir soluciones técnicas exactas para Excel o Google Sheets.",
+            example: "Tengo fechas en la columna A y montos en la columna B. Dame una fórmula de Google Sheets que sume solo los montos del último trimestre mayores a 500."
+          },
+          {
+            type: "Prompts de interpretación y visualización sugerida",
+            desc: "Pedir qué gráficos usar y qué significan las variaciones.",
+            example: "Analiza estos datos de ventas mensuales, identifica la estacionalidad y recomiéndame los 2 mejores tipos de gráficos para presentarlos."
+          }
+        ],
+        exercise: {
+          scenario: "Tienes una hoja de cálculo con el registro de ventas anuales y necesitas calcular comisiones condicionadas y detectar qué regiones están cayendo.",
+          prompt: "Tengo una tabla en Google Sheets donde la Columna A es 'Región', la Columna B es 'Mes' y la Columna C es 'Ventas USD'. Escribe una fórmula que sume las ventas de la región 'Norte' solo cuando superen los 10,000 USD. Además, dime qué 2 métricas adicionales debería calcular para identificar una caída de rendimiento y qué gráfico usaría para mostrarlo.",
+          solution: "La fórmula exacta =SUMIFS(C:C, A:A, \"Norte\", C:C, \">10000\"), junto con la recomendación de calcular la variación porcentual mes a mes (MoM) y el ticket promedio, representados mediante un gráfico de líneas comparativo."
+        }
+      },
+      {
+        id: 7,
+        accent: "yellow",
+        badgeClass: "badge-yellow",
+        colorHex: "#F9AB00",
+        shortTitle: "7. Desarrollo de apps y flujos",
+        title: "IA para el desarrollo de aplicaciones y flujos",
+        enTitle: "AI for App Building / No-Code & Automation",
+        ideaGeneral: "Construir prototipos funcionales, automatizar tareas repetitivas y crear asistentes personalizados (como Gems o GPTs) sin necesidad de programación avanzada, conectando instrucciones claras con flujos de trabajo reales.",
+        prompts: [
+          {
+            type: "Prompts de sistema (System Prompts / Personas)",
+            desc: "Definir reglas permanentes, rol, límites y formato de salida para un asistente reutilizable.",
+            example: "Eres un asistente de incorporación de empleados. Responde siempre con tono amable, usa viñetas y, si te preguntan por políticas salariales, redirige a Recursos Humanos."
+          },
+          {
+            type: "Prompts de lógica y pseudocódigo (Vibe Coding / No-Code)",
+            desc: "Describir el comportamiento esperado de una app o automatización.",
+            example: "Necesito crear una app sencilla para registrar gastos diarios con categorías y alertas de presupuesto. Dame la estructura de pantallas y la lógica paso a paso."
+          }
+        ],
+        exercise: {
+          scenario: "Quieres crear un asistente personalizado (Gem o GPT) que ayude al equipo de soporte a clasificar tickets entrantes y redactar respuestas iniciales consistentes.",
+          prompt: "Redacta las instrucciones de sistema (System Prompt) para un asistente de triaje de soporte técnico. Debe: 1) clasificar cada consulta que le pegue en Urgente, Media o Baja prioridad; 2) extraer el producto afectado; 3) redactar un borrador de respuesta cordial; y 4) nunca prometer reembolsos ni tiempos de resolución exactos. Usa formato estructurado con viñetas.",
+          solution: "Un System Prompt reutilizable con rol, reglas estrictas, restricciones de seguridad y una plantilla fija de salida lista para copiar y pegar en la configuración de un asistente personalizado."
+        }
+      },
+      {
+        id: 8,
+        accent: "green",
+        badgeClass: "badge-green",
+        colorHex: "#34A853",
+        shortTitle: "8. IA responsable y liderazgo",
+        title: "IA responsable y liderazgo",
+        enTitle: "AI in Practice / Responsible AI & Strategy",
+        ideaGeneral: "Integrar la IA de forma ética, segura y sostenible en el entorno laboral. Incluye la protección de datos confidenciales, la mitigación de sesgos, la transparencia en el uso de IA y la creación de flujos de trabajo escalables.",
+        prompts: [
+          {
+            type: "Prompts de auditoría ética y privacidad",
+            desc: "Evaluar riesgos antes de implementar una solución o compartir información.",
+            example: "Revisa este flujo de trabajo donde usamos IA para filtrar currículums y señala qué riesgos de sesgo o privacidad debemos mitigar."
+          },
+          {
+            type: "Prompts de estandarización (Playbooks)",
+            desc: "Documentar mejores prácticas para un equipo.",
+            example: "Redacta una guía rápida de 5 reglas sobre qué datos nunca deben ingresarse en herramientas de IA públicas y cómo verificar los resultados antes de publicarlos."
+          }
+        ],
+        exercise: {
+          scenario: "Tu departamento quiere usar herramientas de IA generativa para resumir reuniones con clientes y analizar contratos, y debes establecer reglas claras de gobernanza.",
+          prompt: "Actúa como oficial de privacidad y gobernanza de IA. Diseña una lista de verificación (checklist) de 6 puntos que todo empleado de nuestra empresa debe revisar antes de subir un documento o transcripción a una herramienta de IA. Incluye reglas sobre anonimización de datos personales, propiedad intelectual y revisión final.",
+          solution: "Una guía práctica de cumplimiento interno que prohíbe ingresar información personal identificable (PII) o secretos comerciales en modelos públicos, exige eliminar nombres/datos financieros antes de procesar textos y establece la firma humana obligatoria antes de enviar entregables externos."
+        }
+      }
+    ];
+
+    const ITERATION_TEMPLATES = [
+      {
+        label: "Refinar formato o longitud",
+        text: "El contenido es correcto, pero es demasiado extenso. Condénsalo en una lista de 5 viñetas ejecutivas manteniendo los datos numéricos."
+      },
+      {
+        label: "Profundizar o cambiar ángulo",
+        text: "Buen punto sobre el tema anterior. Ahora desarróllalo más a fondo incluyendo 2 riesgos potenciales y cómo mitigarlos."
+      },
+      {
+        label: "Corregir tono o audiencia",
+        text: "Reescribe la respuesta anterior bajando el nivel técnico; explícalo como si hablaras con un cliente nuevo."
+      },
+      {
+        label: "Dividir en pasos (Chain of Thought)",
+        text: "Detente y hazlo paso a paso: primero enumera las variables clave de los datos, y solo después calcula la proyección."
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        course: "Curso 1: Fundamentos de la IA",
+        question: "¿Cuál es la causa principal por la que un modelo de lenguaje grande (LLM) produce una 'alucinación'?",
+        options: [
+          "Porque su base de datos SQL está desactualizada.",
+          "Porque predice la siguiente palabra estadísticamente plausible en lugar de verificar hechos reales.",
+          "Porque la ventana de contexto está configurada en modo creativo."
+        ],
+        correctIndex: 1,
+        explanation: "Los LLM son motores de predicción probabilística de tokens; generan texto coherente y verosímil, pero no garantizan veracidad sin supervisión humana."
+      },
+      {
+        course: "Curso 2: Lluvia de ideas y planificación",
+        question: "¿Qué técnica de prompting es más efectiva para convertir una meta ambigua en un plan ejecutable?",
+        options: [
+          "Pedir una respuesta en una sola oración.",
+          "Solicitar un desglose estructural (Work Breakdown) con hitos semanales, entregables y responsables.",
+          "Usar únicamente prompts de texto a imagen."
+        ],
+        correctIndex: 1,
+        explanation: "El desglose estructural obliga al modelo a organizar fases secuenciales con criterios medibles."
+      },
+      {
+        course: "Curso 3: Investigación e información",
+        question: "Al pedirle a la IA que sintetice notas de entrevistas de usuarios, ¿qué instrucción evita que invente conclusiones?",
+        options: [
+          "Pedirle que use un tono entusiasta.",
+          "Indicarle que cite evidencia textual y señale explícitamente si algún dato es ambiguo.",
+          "Limitar el prompt a menos de 10 palabras."
+        ],
+        correctIndex: 1,
+        explanation: "Anclar la síntesis en citas textuales y autorizar al modelo a reportar ambigüedades reduce las extrapolaciones."
+      },
+      {
+        course: "Curso 4: Escritura y comunicación",
+        question: "¿Cuál es la principal ventaja de pedir dos versiones de un mismo mensaje (ej. directiva vs. equipo técnico)?",
+        options: [
+          "Permite adaptar el registro, nivel de detalle y llamado a la acción según cada audiencia.",
+          "Reduce el consumo de tokens de la conversación.",
+          "Evita tener que revisar el correo antes de enviarlo."
+        ],
+        correctIndex: 0,
+        explanation: "Cada audiencia requiere un enfoque distinto: impacto y decisión para directivos, pasos operativos para equipos técnicos."
+      },
+      {
+        course: "Curso 5: Creación de contenido",
+        question: "¿Qué elementos clave mejoran un prompt descriptivo para generación de imágenes (Text-to-Image)?",
+        options: [
+          "Solo el nombre del archivo en formato JPG.",
+          "Sujeto, estilo artístico, iluminación, composición y paleta de colores.",
+          "Fórmulas matemáticas de hojas de cálculo."
+        ],
+        correctIndex: 1,
+        explanation: "Especificar estilo, iluminación y paleta garantiza coherencia visual con la identidad de marca."
+      },
+      {
+        course: "Curso 6: Análisis de datos",
+        question: "En Google Sheets, ¿qué función permite sumar ventas de una región específica solo cuando superan un monto mínimo?",
+        options: [
+          "=VLOOKUP()",
+          "=SUMIFS()",
+          "=CONCATENATE()"
+        ],
+        correctIndex: 1,
+        explanation: "SUMIFS permite evaluar múltiples criterios simultáneos (región y umbral numérico) antes de sumar."
+      },
+      {
+        course: "Curso 7: Desarrollo de apps y flujos",
+        question: "¿Cuál es el propósito principal de un 'System Prompt' al configurar un asistente personalizado (Gem o GPT)?",
+        options: [
+          "Definir reglas permanentes de rol, tono, formato de salida y límites de seguridad.",
+          "Borrar el historial del navegador automáticamente.",
+          "Traducir páginas web al inglés."
+        ],
+        correctIndex: 0,
+        explanation: "El System Prompt establece el comportamiento base consistente del asistente en cada interacción."
+      },
+      {
+        course: "Curso 8: IA responsable y liderazgo",
+        question: "¿Qué práctica es indispensable antes de subir un contrato o transcripción de cliente a una IA pública?",
+        options: [
+          "Convertir el archivo a formato de audio.",
+          "Anonimizar datos personales identificables (PII) y secretos comerciales.",
+          "Aumentar el tamaño de la fuente del documento."
+        ],
+        correctIndex: 1,
+        explanation: "La gobernanza responsable exige proteger la privacidad y confidencialidad eliminando datos sensibles antes de procesarlos."
+      }
+    ];
+
+    /* ==========================================================================
+       ESTADO DE LA APLICACIÓN Y PERSISTENCIA EN LOCALSTORAGE
+       ========================================================================== */
+    const STORAGE_KEY = "google_ai_cert_completed_courses_v1";
+    let completedCourses = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    let activeFilter = "all";
+    let searchQuery = "";
+
+    // Estado del Quiz
+    let currentQuizIndex = 0;
+    let quizScore = 0;
+    let quizAnsweredCurrent = false;
+
+    /* ==========================================================================
+       UTILIDAD DE COPIADO CON RESPALDO Y NOTIFICACIÓN TOAST
+       ========================================================================== */
+    function copyTextToClipboard(text, btnElement = null) {
+      const triggerSuccess = () => {
+        showToast("¡Prompt copiado al portapapeles!");
+        if (btnElement) {
+          const originalHTML = btnElement.innerHTML;
+          btnElement.classList.add("copied");
+          btnElement.innerHTML = `
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            ¡Copiado!
+          `;
+          setTimeout(() => {
+            btnElement.classList.remove("copied");
+            btnElement.innerHTML = originalHTML;
+          }, 1800);
+        }
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(triggerSuccess).catch(() => fallbackCopy(text, triggerSuccess));
+      } else {
+        fallbackCopy(text, triggerSuccess);
+      }
+    }
+
+    function fallbackCopy(text, callback) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        callback();
+      } catch (err) {
+        showToast("No se pudo copiar automáticamente.");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById("toastNotification");
+      const toastMsg = document.getElementById("toastMessage");
+      toastMsg.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2400);
+    }
+
+    /* ==========================================================================
+       RENDERIZADO DE NAVEGACIÓN, TARJETAS DE CURSOS Y PROGRESO
+       ========================================================================== */
+    function updateProgressUI() {
+      const total = COURSES_DATA.length;
+      const done = completedCourses.length;
+      const pct = Math.round((done / total) * 100);
+
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("progressStats").textContent = `${done} de ${total} cursos (${pct}%)`;
+      document.getElementById("progressBarTrack").setAttribute("aria-valuenow", done);
+    }
+
+    function toggleCourseComplete(courseId) {
+      if (completedCourses.includes(courseId)) {
+        completedCourses = completedCourses.filter(id => id !== courseId);
+        showToast("Curso marcado como pendiente");
+      } else {
+        completedCourses.push(courseId);
+        showToast("¡Curso marcado como repasado!");
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(completedCourses));
+      renderSidebar();
+      renderCourses();
+      updateProgressUI();
+    }
+
+    function renderSidebar() {
+      const navList = document.getElementById("sidebarNavList");
+      navList.innerHTML = COURSES_DATA.map(course => {
+        const isDone = completedCourses.includes(course.id);
+        return `
+          <li>
+            <button type="button" class="nav-item-btn ${isDone ? 'completed' : ''}" data-target="course-${course.id}">
+              <span class="nav-item-left">
+                <span class="nav-dot" style="background: ${course.colorHex};"></span>
+                <span>${course.shortTitle}</span>
+              </span>
+              <span class="nav-check" title="Repasado">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </span>
+            </button>
+          </li>
+        `;
+      }).join("");
+
+      navList.querySelectorAll(".nav-item-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const targetEl = document.getElementById(btn.dataset.target);
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+    }
+
+    function renderCourses() {
+      const container = document.getElementById("coursesContainer");
+      const emptyState = document.getElementById("emptySearchState");
+      const query = searchQuery.trim().toLowerCase();
+
+      const filtered = COURSES_DATA.filter(course => {
+        const isDone = completedCourses.includes(course.id);
+        if (activeFilter === "completed" && !isDone) return false;
+        if (activeFilter === "pending" && isDone) return false;
+
+        if (!query) return true;
+        const searchableText = [
+          course.title,
+          course.enTitle,
+          course.ideaGeneral,
+          ...course.prompts.map(p => `${p.type} ${p.desc} ${p.example}`),
+          course.exercise.scenario,
+          course.exercise.prompt,
+          course.exercise.solution
+        ].join(" ").toLowerCase();
+
+        return searchableText.includes(query);
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = "";
+        emptyState.style.display = "block";
+        return;
+      }
+
+      emptyState.style.display = "none";
+      container.innerHTML = filtered.map(course => {
+        const isDone = completedCourses.includes(course.id);
+        return `
+          <article id="course-${course.id}" class="course-card ${isDone ? 'completed-card' : ''}" data-accent="${course.accent}">
+            <div class="course-header">
+              <div>
+                <div class="course-badge-row">
+                  <span class="course-number-badge ${course.badgeClass}">Curso ${course.id} de 8</span>
+                  <span class="course-en-subtitle">${course.enTitle}</span>
+                </div>
+                <h2 class="course-title">${course.title}</h2>
+              </div>
+
+              
+                </svg>
+                
+              </button>
+            </div>
+
+            <!-- Pestañas internas -->
+            <div class="course-tabs" role="tablist">
+              <button type="button" class="course-tab-btn active" role="tab" aria-selected="true" data-tab="notes-${course.id}">
+                📘 Notas y Tipos de Prompt
+              </button>
+              <button type="button" class="course-tab-btn" role="tab" aria-selected="false" data-tab="exercise-${course.id}">
+                🛠️ Ejercicio Práctico y Solución
+              </button>
+            </div>
+
+            <div class="course-body">
+              <!-- Panel 1: Notas y Prompts -->
+              <div id="notes-${course.id}" class="tab-panel active" role="tabpanel">
+                <div class="idea-box" style="border-left-color: ${course.colorHex};">
+                  <span class="idea-box-label" style="color: ${course.colorHex};">Idea General del Curso</span>
+                  <p>${course.ideaGeneral}</p>
+                </div>
+
+                <h3 class="prompts-section-title">Tipos de Prompts Recomendados</h3>
+                <div class="prompts-grid">
+                  ${course.prompts.map((p, idx) => `
+                    <div class="prompt-item-card">
+                      <div>
+                        <div class="prompt-type-title">${p.type}</div>
+                        <p class="prompt-type-desc">${p.desc}</p>
+                      </div>
+                      <div class="prompt-quote-box">“${p.example}”</div>
+                      <button type="button" class="btn-copy" data-copy-text="${encodeURIComponent(p.example)}">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                        </svg>
+                        Copiar prompt
+                      </button>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+
+              <!-- Panel 2: Ejercicio Práctico -->
+              <div id="exercise-${course.id}" class="tab-panel" role="tabpanel">
+                <div class="exercise-grid">
+                  <div class="exercise-block exercise-scenario">
+                    <div class="exercise-label"><span>1. Escenario Práctico</span></div>
+                    <p class="exercise-text">${course.exercise.scenario}</p>
+                  </div>
+
+                  <div class="exercise-block exercise-prompt">
+                    <div class="exercise-label">
+                      <span>2. Prompt de Ejemplo (Marco TCREI)</span>
+                      <button type="button" class="btn-copy" data-copy-text="${encodeURIComponent(course.exercise.prompt)}">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                        </svg>
+                        Copiar prompt
+                      </button>
+                    </div>
+                    <p class="exercise-text" style="font-style: italic;">“${course.exercise.prompt}”</p>
+                  </div>
+
+                  <div class="exercise-block exercise-solution">
+                    <div class="exercise-label"><span>3. Solución Esperada</span></div>
+                    <p class="exercise-text">${course.exercise.solution}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      // Enlazar eventos dentro de las tarjetas recién creadas
+      container.querySelectorAll(".btn-complete-toggle").forEach(btn => {
+        btn.addEventListener("click", () => {
+          toggleCourseComplete(Number(btn.dataset.courseId));
+        });
+      });
+
+      container.querySelectorAll(".course-tab-btn").forEach(tabBtn => {
+        tabBtn.addEventListener("click", () => {
+          const card = tabBtn.closest(".course-card");
+          card.querySelectorAll(".course-tab-btn").forEach(b => {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          card.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+
+          tabBtn.classList.add("active");
+          tabBtn.setAttribute("aria-selected", "true");
+          document.getElementById(tabBtn.dataset.tab).classList.add("active");
+        });
+      });
+
+      container.querySelectorAll(".btn-copy").forEach(copyBtn => {
+        copyBtn.addEventListener("click", () => {
+          const rawText = decodeURIComponent(copyBtn.dataset.copyText);
+          copyTextToClipboard(rawText, copyBtn);
+        });
+      });
+    }
+
+    /* ==========================================================================
+       CONSTRUCTOR INTERACTIVO MARCO TCREI + PLANTILLAS DE ITERACIÓN
+       ========================================================================== */
+    function updateTcreiPreview() {
+      const role = document.getElementById("tRole").value.trim() || "[rol o perfil experto]";
+      const action = document.getElementById("tAction").value.trim() || "[verbo de acción y entregable específico]";
+      const format = document.getElementById("tFormat").value;
+      const tone = document.getElementById("tTone").value;
+
+      const audience = document.getElementById("cAudience").value.trim() || "[audiencia objetivo]";
+      const goal = document.getElementById("cGoal").value.trim() || "[propósito principal]";
+      const constraints = document.getElementById("cConstraints").value.trim() || "[restricciones, plazos o elementos a evitar]";
+
+      const rData = document.getElementById("rData").value.trim();
+
+      let promptText = `### 1. TAREA (Task)\nActúa como ${role}. Tu objetivo es ${action}.\nEntrega el resultado en formato de ${format} con un tono ${tone}.\n\n### 2. CONTEXTO (Context)\nEste entregable está dirigido a ${audience}.\nEl propósito principal es ${goal}.\nTen en cuenta las siguientes restricciones: ${constraints}.`;
+
+      if (rData) {
+        promptText += `\n\n### 3. REFERENCIAS (References)\nUtiliza los siguientes datos o ejemplo como referencia obligatoria:\n"""\n${rData}\n"""`;
+      } else {
+        promptText += `\n\n### 3. REFERENCIAS (References)\n[Opcional: pega aquí tus datos fuente, notas o ejemplo de estilo]`;
+      }
+
+      document.getElementById("tcreiPreviewOutput").textContent = promptText;
+    }
+
+    function initTcreiSection() {
+      const inputs = ["tRole", "tAction", "tFormat", "tTone", "cAudience", "cGoal", "cConstraints", "rData"];
+      inputs.forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener("input", updateTcreiPreview);
+        el.addEventListener("change", updateTcreiPreview);
+      });
+
+      document.getElementById("resetBuilderBtn").addEventListener("click", () => {
+        document.getElementById("tcreiForm").reset();
+        updateTcreiPreview();
+        showToast("Constructor TCREI reiniciado");
+      });
+
+      document.getElementById("copyBuilderBtn").addEventListener("click", (e) => {
+        const text = document.getElementById("tcreiPreviewOutput").textContent;
+        copyTextToClipboard(text, e.currentTarget);
+      });
+
+      // Renderizar plantillas de Iteración
+      const iterContainer = document.getElementById("iterationTemplatesList");
+      iterContainer.innerHTML = ITERATION_TEMPLATES.map(item => `
+        <div class="iter-item">
+          <div class="iter-item-text">
+            <strong>${item.label}</strong>
+            <span>“${item.text}”</span>
+          </div>
+          <button type="button" class="btn-copy" data-copy-text="${encodeURIComponent(item.text)}">Copiar</button>
+        </div>
+      `).join("");
+
+      iterContainer.querySelectorAll(".btn-copy").forEach(btn => {
+        btn.addEventListener("click", () => {
+          copyTextToClipboard(decodeURIComponent(btn.dataset.copyText), btn);
+        });
+      });
+
+      updateTcreiPreview();
+    }
+
+    /* ==========================================================================
+       LÓGICA DEL MODAL DE AUTOEVALUACIÓN (QUIZ DE 8 PREGUNTAS)
+       ========================================================================== */
+    function openQuizModal() {
+      currentQuizIndex = 0;
+      quizScore = 0;
+      quizAnsweredCurrent = false;
+      document.getElementById("quizModalBackdrop").classList.add("open");
+      renderQuizQuestion();
+    }
+
+    function closeQuizModal() {
+      document.getElementById("quizModalBackdrop").classList.remove("open");
+    }
+
+    function renderQuizQuestion() {
+      const body = document.getElementById("quizBody");
+      const nextBtn = document.getElementById("nextQuizBtn");
+      const scoreBadge = document.getElementById("quizScoreBadge");
+
+      scoreBadge.textContent = `Puntaje: ${quizScore} / ${QUIZ_QUESTIONS.length}`;
+      nextBtn.style.display = "none";
+      quizAnsweredCurrent = false;
+
+      if (currentQuizIndex >= QUIZ_QUESTIONS.length) {
+        const pct = Math.round((quizScore / QUIZ_QUESTIONS.length) * 100);
+        body.innerHTML = `
+          <div style="text-align: center; padding: 1.5rem 0.5rem;">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">${pct >= 75 ? '🎉' : '📘'}</div>
+            <h4 style="font-size: 1.3rem; font-weight: 800; margin-bottom: 0.4rem;">¡Simulacro Completado!</h4>
+            <p style="font-size: 1rem; color: var(--text-secondary); margin-bottom: 1.25rem;">
+              Obtuviste <strong>${quizScore} de ${QUIZ_QUESTIONS.length}</strong> respuestas correctas (${pct}%).
+            </p>
+            <button type="button" id="restartQuizBtn" class="btn-quiz-open">Volver a intentar el simulacro</button>
+          </div>
+        `;
+        document.getElementById("restartQuizBtn").addEventListener("click", () => {
+          currentQuizIndex = 0;
+          quizScore = 0;
+          renderQuizQuestion();
+        });
+        return;
+      }
+
+      const q = QUIZ_QUESTIONS[currentQuizIndex];
+      body.innerHTML = `
+        <div class="quiz-progress-meta">
+          <span>${q.course}</span>
+          <span>Pregunta ${currentQuizIndex + 1} de ${QUIZ_QUESTIONS.length}</span>
+        </div>
+        <div class="quiz-question-text">${q.question}</div>
+        <div class="quiz-options">
+          ${q.options.map((opt, idx) => `
+            <button type="button" class="quiz-option-btn" data-opt-idx="${idx}">
+              <strong>${String.fromCharCode(65 + idx)}.</strong>
+              <span>${opt}</span>
+            </button>
+          `).join("")}
+        </div>
+        <div id="quizFeedbackBox" class="quiz-feedback"></div>
+      `;
+
+      body.querySelectorAll(".quiz-option-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (quizAnsweredCurrent) return;
+          quizAnsweredCurrent = true;
+
+          const chosen = Number(btn.dataset.optIdx);
+          const feedbackBox = document.getElementById("quizFeedbackBox");
+          const allBtns = body.querySelectorAll(".quiz-option-btn");
+
+          allBtns.forEach(b => b.disabled = true);
+
+          if (chosen === q.correctIndex) {
+            quizScore++;
+            btn.classList.add("correct");
+            feedbackBox.style.background = "var(--green-soft)";
+            feedbackBox.style.color = "var(--green-hover)";
+            feedbackBox.innerHTML = `<strong>¡Correcto!</strong> ${q.explanation}`;
+          } else {
+            btn.classList.add("wrong");
+            allBtns[q.correctIndex].classList.add("correct");
+            feedbackBox.style.background = "var(--red-soft)";
+            feedbackBox.style.color = "var(--red-hover)";
+            feedbackBox.innerHTML = `<strong>Respuesta incorrecta.</strong> ${q.explanation}`;
+          }
+
+          feedbackBox.classList.add("show");
+          scoreBadge.textContent = `Puntaje: ${quizScore} / ${QUIZ_QUESTIONS.length}`;
+          nextBtn.textContent = currentQuizIndex === QUIZ_QUESTIONS.length - 1 ? "Ver resultado final →" : "Siguiente pregunta →";
+          nextBtn.style.display = "inline-flex";
+        });
+      });
+    }
+
+    /* ==========================================================================
+       INICIALIZACIÓN GENERAL Y EVENTOS GLOBALES
+       ========================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      renderSidebar();
+      renderCourses();
+      updateProgressUI();
+      initTcreiSection();
+
+      // Buscador en tiempo real
+      const searchInput = document.getElementById("searchInput");
+      const clearSearchBtn = document.getElementById("clearSearchBtn");
+
+      searchInput.addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        clearSearchBtn.style.display = searchQuery ? "block" : "none";
+        renderCourses();
+      });
+
+      clearSearchBtn.addEventListener("click", () => {
+        searchQuery = "";
+        searchInput.value = "";
+        clearSearchBtn.style.display = "none";
+        renderCourses();
+      });
+
+      // Filtros de estado
+      document.querySelectorAll(".filter-pill").forEach(pill => {
+        pill.addEventListener("click", () => {
+          document.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
+          pill.classList.add("active");
+          activeFilter = pill.dataset.filter;
+          renderCourses();
+        });
+      });
+
+      // Eventos Modal Quiz
+      document.getElementById("openQuizBtn").addEventListener("click", openQuizModal);
+      document.getElementById("closeQuizBtn").addEventListener("click", closeQuizModal);
+      document.getElementById("quizModalBackdrop").addEventListener("click", (e) => {
+        if (e.target === e.currentTarget) closeQuizModal();
+      });
+      document.getElementById("nextQuizBtn").addEventListener("click", () => {
+        currentQuizIndex++;
+        renderQuizQuestion();
+      });
+    });
+  </script>
+</body>
+</html>
